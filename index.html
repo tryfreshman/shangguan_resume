@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上官知权 - 个人介绍</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #e74c3c;
+            --gold: #d4a853;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --border: #e9ecef;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            padding: 120px 24px 80px;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b2d45 30%, #1a5276 70%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(41,128,185,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212,168,83,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-photo {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255,255,255,0.4);
+            box-shadow: 0 0 60px rgba(41,128,185,0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #c5d8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.75);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+        .hero-text .uni {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .badge-gold {
+            background: linear-gradient(135deg, #d4a853, #c7943b);
+            color: #1a1a2e;
+        }
+        .badge-blue {
+            background: rgba(41,128,185,0.25);
+            color: #8ec8f2;
+            border: 1px solid rgba(41,128,185,0.3);
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 72px 24px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .section-line {
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--gold));
+            border-radius: 2px;
+            margin: 0 auto 40px;
+        }
+
+        /* ==================== ABOUT ==================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .info-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .info-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .info-icon.blue { background: #e8f4fd; color: #2980b9; }
+        .info-icon.green { background: #e8faf0; color: #27ae60; }
+        .info-icon.orange { background: #fef5e7; color: #e67e22; }
+        .info-icon.purple { background: #f3e8ff; color: #8e44ad; }
+        .info-icon.red { background: #fde8e8; color: #c0392b; }
+        .info-icon.teal { background: #e8faf8; color: #16a085; }
+        .info-label {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ==================== EDUCATION ==================== */
+        .edu-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 36px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-light);
+            transition: var(--transition);
+        }
+        .edu-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .edu-school {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .edu-college {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .edu-stats {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-light);
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .course-tag {
+            padding: 4px 12px;
+            background: #e8f4fd;
+            color: #1a5276;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ==================== AWARDS ==================== */
+        .awards-list {
+            display: grid;
+            gap: 16px;
+        }
+        .award-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .award-item:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .award-year {
+            font-size: 0.78rem;
+            color: var(--gold);
+            font-weight: 700;
+            white-space: nowrap;
+            min-width: 110px;
+            letter-spacing: 0.5px;
+        }
+        .award-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+        .award-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .award-level {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* ==================== PROJECTS ==================== */
+        .projects-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-light), var(--gold));
+            border-radius: 0 4px 4px 0;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .project-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 3px 10px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+        .project-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .project-detail {
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-top: 4px;
+            padding-left: 16px;
+            border-left: 2px solid #e0e0e0;
+        }
+
+        /* ==================== SKILLS ==================== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .skill-group {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+        }
+        .skill-group h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .skill-tag.lang { background: #e8f4fd; color: #1a5276; }
+        .skill-tag.tool { background: #fef5e7; color: #b8731a; }
+        .skill-tag.hw { background: #e8faf0; color: #1a6b3c; }
+        .skill-tag.other { background: #f3e8ff; color: #6b2fa0; }
+        .skill-tag:hover {
+            transform: scale(1.08);
+        }
+
+        /* ==================== CONTACT ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .contact-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-light);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-photo {
+                width: 150px;
+                height: 150px;
+            }
+            .hero-badges {
+                justify-content: center;
+            }
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(255,255,255,0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease, padding 0.4s ease;
+                padding: 0 24px;
+                border-bottom: 1px solid transparent;
+            }
+            .nav-links.active {
+                max-height: 320px;
+                padding: 16px 24px;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links li {
+                padding: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .edu-header {
+                flex-direction: column;
+            }
+            .edu-stats {
+                gap: 16px;
+            }
+            .section {
+                padding: 48px 20px;
+            }
+            .award-year {
+                min-width: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+        <div class="nav-logo">上官知权</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">基本信息</a></li>
+            <li><a href="#education">教育经历</a></li>
+            <li><a href="#awards">获奖情况</a></li>
+            <li><a href="#projects">项目经历</a></li>
+            <li><a href="#skills">技能专长</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-photo">
+            <img src="生成修正图片1.jpg" alt="上官知权">
+        </div>
+        <div class="hero-text">
+            <h1>上官知权</h1>
+            <p class="subtitle">测控技术与仪器 · 天津大学</p>
+            <p class="uni">精密仪器与光电子工程学院</p>
+            <div class="hero-badges">
+                <span class="badge badge-gold">🏅 国家奖学金 ×2</span>
+                <span class="badge badge-blue">📊 加权均分 93.9</span>
+                <span class="badge badge-blue">🏆 专业排名 2/140</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="section" id="about">
+    <h2 class="section-title">基本信息</h2>
+    <div class="section-line"></div>
+    <div class="about-grid fade-in">
+        <div class="info-card">
+            <div class="info-icon blue">📛</div>
+            <div>
+                <div class="info-label">姓名</div>
+                <div class="info-value">上官知权</div>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon orange">🎂</div>
+            <div>
+                <div class="info-label">出生年月</div>
+                <div class="info-value">2004 年 10 月</div>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon red">⭐</div>
+            <div>
+                <div class="info-label">政治面貌</div>
+                <div class="info-value">预备党员</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== EDUCATION ==================== -->
+<section class="section" id="education">
+    <h2 class="section-title">教育经历</h2>
+    <div class="section-line"></div>
+    <div class="edu-card fade-in">
+        <div class="edu-header">
+            <div>
+                <div class="edu-school">天津大学</div>
+                <div class="edu-college">精密仪器与光电子工程学院 · 测控技术与仪器</div>
+            </div>
+            <div class="edu-stats">
+                <div class="stat-item">
+                    <div class="stat-value">93.9</div>
+                    <div class="stat-label">加权均分</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2/140</div>
+                    <div class="stat-label">专业排名</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">636</div>
+                    <div class="stat-label">CET-4</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">575</div>
+                    <div class="stat-label">CET-6</div>
+                </div>
+            </div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--text-light);margin-bottom:10px;">主要专业课程</div>
+        <div class="courses">
+            <span class="course-tag">微积分（97）</span>
+            <span class="course-tag">测控电路基础（95）</span>
+            <span class="course-tag">数字系统设计（97）</span>
+            <span class="course-tag">工程光学（93）</span>
+            <span class="course-tag">物理基础·电磁场（93）</span>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== AWARDS ==================== -->
+<section class="section" id="awards">
+    <h2 class="section-title">获奖情况</h2>
+    <div class="section-line"></div>
+    <div class="awards-list fade-in">
+        <div class="award-item">
+            <div class="award-year">2024 ~ 2025</div>
+            <div class="award-icon">🏅</div>
+            <div>
+                <div class="award-name">本科生国家奖学金</div>
+                <div class="award-level">国家级</div>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-year">2023 ~ 2024</div>
+            <div class="award-icon">🏅</div>
+            <div>
+                <div class="award-name">本科生国家奖学金</div>
+                <div class="award-level">国家级</div>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-year">2025.4 ~ 2025.8</div>
+            <div class="award-icon">🥈</div>
+            <div>
+                <div class="award-name">第九届集成电路创新创业大赛 华北赛区二等奖</div>
+                <div class="award-level">省部级</div>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-year">2025.7 ~ 2025.8</div>
+            <div class="award-icon">🥇</div>
+            <div>
+                <div class="award-name">全国大学生电子设计竞赛 天津赛区一等奖</div>
+                <div class="award-level">省部级</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROJECTS ==================== -->
+<section class="section" id="projects">
+    <h2 class="section-title">项目经历</h2>
+    <div class="section-line"></div>
+    <div class="projects-grid fade-in">
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">红外高光谱相机图像实时非均匀校正</div>
+                <div class="project-subtitle">上海技术物理研究所 · 暑期科研项目</div>
+            </div>
+            <p class="project-desc">为解决红外高光谱相机因探测器像元响应特性差异导致的图像非均匀性问题，设计一套基于国产FPGA的实时校正系统。</p>
+            <p class="project-detail">确定了基于两点校正法的实时非均匀校正方案，明确数据流与各模块之间的关系，并学习设计了数据在FLASH、DDR3、校正处理单元之间的高速数据流架构。</p>
+        </div>
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">自主寻迹打靶智能车系统</div>
+                <div class="project-subtitle">全国大学生电子设计竞赛 · 天津赛区一等奖</div>
+            </div>
+            <p class="project-desc">开发一个能够自主循迹移动并精准打击固定标靶的嵌入式系统，综合控制、传感、机械集成能力。</p>
+            <p class="project-detail">作为核心成员，主导完成从传感器选型、控制器到执行机构的整体系统方案设计；采用PID控制算法实现高精度路径跟踪，循迹横向误差稳定控制在2cm以内；融合编码器里程计与MPU6050陀螺仪数据，实现小车自定位和车身姿态稳定。</p>
+        </div>
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">基于国产FPGA的垃圾分类识别系统</div>
+                <div class="project-subtitle">集成电路创新创业大赛 · 华北赛区二等奖</div>
+            </div>
+            <p class="project-desc">基于全国产化软硬件平台（亿海微FPGA + Elink EDA），构建可实时采集、传输并显示视频流的嵌入式系统原型。</p>
+            <p class="project-detail">负责整个视频流水线的开发。使用国产FPGA驱动OV5640摄像头传感器，完成I2C配置、帧缓存、VGA传输等模块设计，刷新率达到60Hz；编写上位机程序接收视频流并显示识别结果。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SKILLS ==================== -->
+<section class="section" id="skills">
+    <h2 class="section-title">技能专长</h2>
+    <div class="section-line"></div>
+    <div class="skills-container fade-in">
+        <div class="skill-group">
+            <h3>💻 编程语言</h3>
+            <div class="skill-tags">
+                <span class="skill-tag lang">C++</span>
+                <span class="skill-tag lang">Python</span>
+                <span class="skill-tag lang">Verilog / HDL</span>
+                <span class="skill-tag lang">MATLAB</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>🔧 开发工具 & 平台</h3>
+            <div class="skill-tags">
+                <span class="skill-tag tool">Keil</span>
+                <span class="skill-tag tool">Vivado</span>
+                <span class="skill-tag tool">Multisim</span>
+                <span class="skill-tag tool">Elink EDA</span>
+                <span class="skill-tag tool">MATLAB</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>📡 硬件 & 嵌入式</h3>
+            <div class="skill-tags">
+                <span class="skill-tag hw">FPGA（国产亿海微）</span>
+                <span class="skill-tag hw">OV5640 摄像头</span>
+                <span class="skill-tag hw">DDR3 / FLASH</span>
+                <span class="skill-tag hw">MPU6050 陀螺仪</span>
+                <span class="skill-tag hw">PID 控制算法</span>
+                <span class="skill-tag hw">VGA 传输协议</span>
+                <span class="skill-tag hw">I2C 接口</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>🌟 其他能力</h3>
+            <div class="skill-tags">
+                <span class="skill-tag other">英语四级 636</span>
+                <span class="skill-tag other">英语六级 575</span>
+                <span class="skill-tag other">英语阅读写作</span>
+                <span class="skill-tag other">团队协作</span>
+                <span class="skill-tag other">系统方案设计</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section" id="contact">
+    <h2 class="section-title">联系方式</h2>
+    <div class="section-line"></div>
+    <div class="contact-grid fade-in">
+        <a href="mailto:Shangguan_666@tju.edu.cn" class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div class="contact-label">邮箱</div>
+            <div class="contact-value">Shangguan_666@tju.edu.cn</div>
+        </a>
+        <div class="contact-card">
+            <div class="contact-icon">🏫</div>
+            <div class="contact-label">学校</div>
+            <div class="contact-value">天津大学 · 精仪学院</div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <p>&copy; 2025 上官知权 · 天津大学精密仪器与光电子工程学院</p>
+</footer>
+
+<script>
+    // ============ Navbar scroll effect ============
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ============ Mobile menu ============
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // ============ Fade-in animation on scroll ============
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Trigger an initial scroll check
+    window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
